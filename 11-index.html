@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مقر نكست ديجيتال الافتراضي</title>
+<meta name="description" content="مقر افتراضي ثلاثي الأبعاد: تدخل المكتب، تشوف الفريق، وتتابع التسليم وتدير المهام والعملاء من مكان واحد.">
+<meta name="theme-color" content="#0B1420">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C9A227'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='28' font-weight='bold' text-anchor='middle' fill='%230B1420'%3END%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{ "imports": { "three": "./three.module.min.js" } }
+</script>
+</head>
+<body>
+
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-office" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></symbol>
+  <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="10" rx="1"/><rect x="17" y="4" width="4" height="13" rx="1"/></symbol>
+  <symbol id="i-today" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></symbol>
+  <symbol id="i-leads" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 6a3 3 0 010 6"/><path d="M18.5 20c0-2-.8-3.4-2-4.2"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">ND</div>
+    <div class="brand-text">
+      <h1 id="orgName">نكست ديجيتال</h1>
+      <p class="sub">مقر افتراضي — متابعة التسليم وتنظيم الشغل</p>
+    </div>
+  </div>
+  <div class="topbar-side">
+    <label class="role-pick">
+      <span>الدور</span>
+      <select id="roleSelect" aria-label="تبديل الدور"></select>
+    </label>
+    <span class="chip demo-chip" id="demoChip" hidden>بيانات تجريبية</span>
+    <span class="chip save-chip" id="saveChip">محفوظ على الجهاز</span>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="أقسام التطبيق">
+  <button data-view="office" class="active"><svg class="ico"><use href="#i-office"/></svg> المكتب</button>
+  <button data-view="board"><svg class="ico"><use href="#i-board"/></svg> المهام</button>
+  <button data-view="today"><svg class="ico"><use href="#i-today"/></svg> اليوم</button>
+  <button data-view="leads"><svg class="ico"><use href="#i-leads"/></svg> العملاء</button>
+  <button data-view="team"><svg class="ico"><use href="#i-team"/></svg> الفريق</button>
+  <button data-view="settings"><svg class="ico"><use href="#i-gear"/></svg> الإعدادات</button>
+</nav>
+
+<main>
+  <section id="view-office" class="view active">
+    <div class="office-wrap">
+      <canvas id="scene" aria-label="مكتب ثلاثي الأبعاد"></canvas>
+      <div class="office-toolbar">
+        <button class="btn tiny" data-act="focus-zone" data-dept="reception">الاستقبال</button>
+        <button class="btn tiny" data-act="focus-zone" data-dept="ops">الإدارة والتشغيل</button>
+        <button class="btn tiny" data-act="focus-zone" data-dept="production">الإنتاج والتنفيذ</button>
+        <button class="btn tiny" data-act="focus-zone" data-dept="sales">التسويق والمبيعات</button>
+        <button class="btn tiny" data-act="focus-zone" data-dept="support">خدمة العملاء</button>
+        <button class="btn tiny" data-act="focus-zone" data-dept="meeting">غرفة الاجتماعات</button>
+        <button class="btn tiny ghost" data-act="reset-view">↺ عرض كامل</button>
+      </div>
+    </div>
+
+    <div class="stats-strip" id="officeStats"></div>
+    <p class="office-hint">اسحب بالماوس أو بإصبعك تلف حوالين المكتب · اضغط على أي شخص أو قسم أو على لوحة المهام</p>
+  </section>
+
+  <section id="view-board" class="view"></section>
+  <section id="view-today" class="view"></section>
+  <section id="view-leads" class="view"></section>
+  <section id="view-team" class="view"></section>
+  <section id="view-settings" class="view"></section>
+</main>
+
+<aside id="drawer" class="drawer" hidden aria-live="polite"></aside>
+<div id="modalRoot"></div>
+<div id="toast" class="toast" role="status"></div>
+
+<nav class="bottom-nav" id="bottomNav" aria-label="تنقل سريع">
+  <button data-view="office" class="active"><svg class="ico"><use href="#i-office"/></svg><span>المكتب</span></button>
+  <button data-view="board"><svg class="ico"><use href="#i-board"/></svg><span>المهام</span></button>
+  <button data-view="today"><svg class="ico"><use href="#i-today"/></svg><span>اليوم</span></button>
+  <button data-view="leads"><svg class="ico"><use href="#i-leads"/></svg><span>العملاء</span></button>
+  <button data-view="team"><svg class="ico"><use href="#i-team"/></svg><span>الفريق</span></button>
+  <button data-view="settings"><svg class="ico"><use href="#i-gear"/></svg><span>إعدادات</span></button>
+</nav>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
